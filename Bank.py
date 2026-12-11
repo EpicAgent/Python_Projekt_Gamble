@@ -1,0 +1,1 @@
+kontostand_anfang=5000
