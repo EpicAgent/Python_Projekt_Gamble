@@ -6,6 +6,7 @@ color = ""
 gerade = ""
 color_bet = ""
 end = 0
+number_bet = 0
 
 
 
@@ -50,7 +51,7 @@ def bet_number():
     number_bet = input("Gib eine nummer zwischen 0 und 36 ein: ")
     while True:
         try:
-            int(number_bet)
+            number_bet = int(number_bet)
             return number_bet
             break
         except:
@@ -90,29 +91,38 @@ def bet():
         bet_y = 1
         if color == color_bet:
             bet_win = bet_anz * 2
+            win = 0
         else:
             bet_win = bet_anz - (bet_anz  * 2)
+            win = 1
     elif on_what == "2":
             bet_number()
             bet_y = 1
             if number == number_bet:
                bet_win = bet_anz * 36
+               win = 0
             else:
                     bet_win = bet_anz - (bet_anz  * 2)
+                    win = 1
     elif on_what == "3":
         bet_gerade()
         bet_y = 1
         if bet_gerade == gerade:
              bet_win = bet_anz * 2
+             win = 0
         else:
                     bet_win = bet_anz - (bet_anz  * 2)
+                    win = 1
     if bet_y == 0:
         print("Please bet on something")           
         bet()
     else:
         global money_ins
         money_ins += bet_win
-        print("You Won: " + str(bet_win) + "\nMoney overall: " + str(money_ins))
+        if win == 0:
+           print("You Won: " + str(bet_win) + "\nMoney overall: " + str(money_ins))
+        else:
+           print("You Lost: " + str(bet_win) + "\nMoney overall: " + str(money_ins)) 
 
 bet()
 
