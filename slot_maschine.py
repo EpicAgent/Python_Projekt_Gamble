@@ -3,7 +3,7 @@ import random
 kontostand = 5000
 walzen = []
 #erstellen von einzelnen Walzen Elementen
-elemente_in_walze = {"Zitrone": 3, "Erbeere": 3, "Kirsche": 3, "Bar": 2, "Sieben" : 1}
+elemente_in_walze = {"Zitrone": 3, "Erdbeere": 3, "Kirsche": 3, "Bar": 2, "Sieben" : 1}
 for element in elemente_in_walze.keys():
     anzahl = elemente_in_walze[element]
     for a in range(0, anzahl):
@@ -12,22 +12,36 @@ for element in elemente_in_walze.keys():
 #Funktionen
 def Einsatz_Überprüfung():
     global kontostand
-    if kontostand > 0:
-        while True:
-            einsatz = input("Geben sie ihren gewünschten Einsatz ein:")
-            try:
-                einsatz=int(einsatz)
-            except:
-                print("Ihr Einsatz ist ungültig!")
-                continue
-            if einsatz <= kontostand:
-                kontostand-=einsatz
-                return True
+    global einsatz
+    while True:
+        weiterspielen = input("Möchten sie Spielen? (y/n)").lower().strip()
+        if weiterspielen == "y":
+            if kontostand > 0:
+                while True:
+                    einsatz = input("Geben sie ihren gewünschten Einsatz ein:")
+                    try:
+                        einsatz=int(einsatz)
+                    except:
+                        print("Ihr Einsatz ist ungültig!")
+                        continue
+                    if einsatz > 0:
+                        if einsatz <= kontostand:
+                            kontostand-=einsatz
+                            return True
+                        else:
+                            print("Ihr Kontostand ist nicht ausreichend!")
+                            continue
+                    else:
+                        print("Ihr Einsatz darf nicht negativ sein!")
             else:
-                print("Ihr Kontostand ist nicht ausreichend!")
-                continue
-    else:
-        return False
+                print("Sie haben kein Geld mehr zur verfügung!")
+                return False
+        elif weiterspielen == "n":
+            print("Auf wiedersehen!")
+            return False
+        else:
+            print("Die Eingabe war ungültig!")
+            continue
 
 def slot_maschine_durchlauf(anzahl_walzen=3):
     ergebnis = []
@@ -41,12 +55,42 @@ def ausgabe_slot(ergebnis):
     print("\n+-----------+-----------+-----------+")
     print(f"| {s1:^9} | {s2:^9} | {s3:^9} |")
     print("+-----------+-----------+-----------+")
+    return gezogene_symbole
 
+def gewinn_multiplikator(ergebnis):
+    multiplikator=0
+    gezogene_symbole = ergebnis
+    s1, s2, s3 = gezogene_symbole
+    if s1 == s2 and s2 == s3:
+        if s1=="Sieben":
+            multiplikator=100
+        elif s1=="Bar":
+            multiplikator=25
+        elif s1=="Erdbeere":
+            multiplikator=12
+        elif s1=="Zitrone":
+            multiplikator=8
+        elif s1=="Kirsche":
+            multiplikator=5
+    elif (s1=="Kirsche" and s2=="Kirsche" and s3!="Kirsche") or (s1=="Kirsche" and s3=="Kirsche" and s2!="Kirsche") or (s2=="Kirsche" and s3=="Kirsche" and s1!="Kirsche"):
+        multiplikator=1.5
+    #Nur wenn Kirsche auf Slot 1 und nirgends sonst!
+    elif s1=="Kirsche" and s2!="Kirsche" and s3!="Kirsche":
+        multiplikator=1
+    return multiplikator
 
-        
+def gewinn_rückgabe(multiplikator):
+    global kontostand
+    gewinn = einsatz*multiplikator
+    kontostand+=gewinn
+    if gewinn > 0:
+        print(f"\nSie haben {gewinn} CHF gewonnen! Ihr Kontostand beträgt nun {kontostand} CHF!")
+    else:
+        print(f"\nSie haben leider verloren :(\nIhr Kontostand beträgt nun {kontostand} CHF!")
+
 
 #Spielverlauf
-if Einsatz_Überprüfung():
-    ausgabe_slot(slot_maschine_durchlauf())
+while Einsatz_Überprüfung():
+    gewinn_rückgabe(gewinn_multiplikator(ausgabe_slot(slot_maschine_durchlauf())))
 
 
