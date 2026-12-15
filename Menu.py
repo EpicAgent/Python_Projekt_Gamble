@@ -52,7 +52,6 @@ def korrekte_spielauswahl_überprüfung():
             continue
 
         if not erneut_spielen_frage():
-            print("+-----------+-----------+-----------+\n")
             break
 
 #Code Ausführung
