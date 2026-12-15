@@ -1,3 +1,4 @@
+
 import Bank
 import random
 kontostand = 5000
@@ -90,7 +91,8 @@ def gewinn_rückgabe(multiplikator):
 
 
 #Spielverlauf
-while Einsatz_Überprüfung():
-    gewinn_rückgabe(gewinn_multiplikator(ausgabe_slot(slot_maschine_durchlauf())))
+def spiel_slot_maschine():
+    while Einsatz_Überprüfung():
+        gewinn_rückgabe(gewinn_multiplikator(ausgabe_slot(slot_maschine_durchlauf())))
 
 
