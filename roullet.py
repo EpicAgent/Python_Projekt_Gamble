@@ -1,6 +1,6 @@
 import random
-
-kontostand = 100
+import Bank
+kontostand = Bank.kontostand
 number = 0
 color = ""
 gerade = ""
@@ -36,7 +36,7 @@ def roulette_gerede():
 
 
 def bet_color():
-    print("+-----------+-----------+-----------+")
+    print("\n+-----------+-----------+-----------+")
     color_bet = input("Setzt du auf Schwarz oder Rot? \n").lower()
     while True:
         if color_bet == "rot" or color_bet == "schwarz": 
@@ -49,7 +49,7 @@ def bet_color():
 
 def bet_number():
     global number_bet
-    print("+-----------+-----------+-----------+")
+    print("\n+-----------+-----------+-----------+")
     number_bet = input("Gib eine nummer zwischen 0 und 36 ein:\n")
     while True:
 
@@ -63,7 +63,7 @@ def bet_number():
             number_bet = input("Gib eine Nummer zwischne 0 und 37 ein:\n")
 
 def bet_gerade():
-    print("+-----------+-----------+-----------+")
+    print("\n+-----------+-----------+-----------+")
     gerade_bet = input("Gib 1 für Gerade ein\nGib 2 für Ungerade ein\n")
     while True:
         if gerade_bet == "1" or gerade_bet == "2":
@@ -76,7 +76,7 @@ def bet_gerade():
 def bet_amount():
     global bet_anz
     while True:
-        print("+-----------+-----------+-----------+")
+        print("\n+-----------+-----------+-----------+")
         bet_anz = input("Wie viel willst du wetten?\nVermögen:" + str(kontostand) + "\n")
         try :
             bet_anz = int(bet_anz)
@@ -95,14 +95,14 @@ def bet():
     bet_y = 0
     on_what = 0
     gewinn = 0
-    print("+-----------+-----------+-----------+")
+    print("\n+-----------+-----------+-----------+")
     on_what = input("Auf Farbe wetten: 1 \nAuf zahl setzen: 2\nWetten ob die zahl Gerade ist: 3\n")
     print("+-----------+-----------+-----------+\n")
     if on_what == "1":
         bet_color()
         bet_y = 1
         if color == color_bet:
-            gewinn = bet_anz * 2
+            gewinn = bet_anz 
             win = 0
         else:
             gewinn = bet_anz - (bet_anz  * 2)
@@ -111,7 +111,7 @@ def bet():
             bet_number()
             bet_y = 1
             if number == number_bet:
-               gewinn = bet_anz * 36
+               gewinn = (bet_anz * 36) - bet_anz
                win = 0
             else:
                     gewinn = bet_anz - (bet_anz  * 2)
@@ -120,7 +120,7 @@ def bet():
         bet_gerade()
         bet_y = 1
         if bet_gerade == gerade:
-             gewinn = bet_anz * 2
+             gewinn = bet_anz
              win = 0
         else:
                     gewinn = bet_anz - (bet_anz  * 2)
@@ -130,14 +130,17 @@ def bet():
         bet()
     else:
         global kontostand
-        kontostand+= gewinn
-        print("+-----------+-----------+-----------+")
+        kontostand = gewinn + kontostand
+        print("\n+-----------+-----------+-----------+")
         if win == 0:
            print("Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+           Bank.money_save[Bank.name] = kontostand
+           Bank.save_data()
         else:
            print("Sie haben Verloren: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+           Bank.money_save[Bank.name] = kontostand
+           Bank.save_data()
         print("+-----------+-----------+-----------+\n")
-        print("+-----------+-----------+-----------+")
         again = input("Willst du nochmal spielen y/n: \n")
         while True:
             if again == "y":

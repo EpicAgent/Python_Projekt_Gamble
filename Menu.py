@@ -1,18 +1,21 @@
 #Anfangs Nachrichten für Terminal
 import Bank
-import slot_maschine
+Bank.login()
 import roullet
+import slot_maschine
+
 
 #Funktionen
 def anfangs_begrüssung():
-    print("\nHerzlich willkommen im Casino!")
-   # print(f"Ihr Kontostand beträgt: {Bank.kontostand_anfang} CHF"
+    print("+-----------+-----------+-----------+")
+    print("Herzlich willkommen im Casino!")
+    print(f"Ihr Kontostand beträgt: {Bank.kontostand} CHF")
     korrekte_spielauswahl_überprüfung()
-
+    print("+-----------+-----------+-----------+\n")
 def erneut_spielen_frage():
     while True:
         print("+-----------+-----------+-----------+")
-        antwort = input("Möchten sie ein anderes Spiel spielen? (y/n)").lower().strip()
+        antwort = input("Möchten sie ein anderes Spiel spielen? (y/n)\n").lower().strip()
         if antwort in ["y", "n"]:
             if antwort == "y":
                 return True
@@ -28,12 +31,12 @@ def erneut_spielen_frage():
 
 def korrekte_spielauswahl_überprüfung():
     while True:
-        print("+-----------+-----------+-----------+")
+        print("\n+-----------+-----------+-----------+")
         print("Bitte wählen sie aus, was sie als nächstes Spielen möchten:")
         Spielauswahl = input(
             'Drücken sie die Taste: "1" für Roulette.\n'
             'Drücken sie die Taste: "2" für die Slot-Maschine.\n'
-            'Drücken sie "x" um das Spiel zu verlassen: '
+            'Drücken sie "x" um das Spiel zu verlassen: \n'
         ).lower().strip()
 
         if Spielauswahl == "1":
@@ -52,7 +55,6 @@ def korrekte_spielauswahl_überprüfung():
             continue
 
         if not erneut_spielen_frage():
-            print("+-----------+-----------+-----------+\n")
             break
 
 #Code Ausführung

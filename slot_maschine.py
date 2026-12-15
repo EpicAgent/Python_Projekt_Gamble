@@ -1,7 +1,9 @@
 
 import Bank
 import random
-kontostand = 5000
+
+
+kontostand = Bank.kontostand
 walzen = []
 #erstellen von einzelnen Walzen Elementen
 elemente_in_walze = {"Zitrone": 3, "Erdbeere": 3, "Kirsche": 3, "Bar": 2, "Sieben" : 1}
@@ -15,9 +17,10 @@ def Einsatz_Überprüfung():
     global kontostand
     global einsatz
     while True:
+        print("\n+-----------+-----------+-----------+")
         weiterspielen = input("Möchten sie Spielen? (y/n)").lower().strip()
         if weiterspielen == "y":
-            if kontostand > 0:
+            if int(kontostand) > 0:
                 while True:
                     einsatz = input("Geben sie ihren gewünschten Einsatz ein:")
                     try:
@@ -36,9 +39,12 @@ def Einsatz_Überprüfung():
                         print("Ihr Einsatz darf nicht negativ sein!")
             else:
                 print("Sie haben kein Geld mehr zur verfügung!")
+                print("+-----------+-----------+-----------+\n")
                 return False
+                
         elif weiterspielen == "n":
             print("Auf wiedersehen!")
+            print("+-----------+-----------+-----------+\n")
             return False
         else:
             print("Die Eingabe war ungültig!")
@@ -85,10 +91,17 @@ def gewinn_rückgabe(multiplikator):
     gewinn = einsatz*multiplikator
     kontostand+=gewinn
     if gewinn > 0:
-        print(f"\nSie haben {gewinn} CHF gewonnen! Ihr Kontostand beträgt nun {kontostand} CHF!")
+        print("\n+-----------+-----------+-----------+")
+        print("Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+        print("+-----------+-----------+-----------+\n")
+        Bank.money_save[Bank.name] = kontostand
+        Bank.save_data()
     else:
-        print(f"\nSie haben leider verloren :(\nIhr Kontostand beträgt nun {kontostand} CHF!")
-
+        print("\n+-----------+-----------+-----------+")
+        print("Sie haben Verloren: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+        print("+-----------+-----------+-----------+\n")
+        Bank.money_save[Bank.name] = kontostand
+        Bank.save_data()
 
 #Spielverlauf
 def spiel_slot_maschine():

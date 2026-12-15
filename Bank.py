@@ -3,18 +3,52 @@ import os
 
 bank_dir = "user_money_folder"
 file_path = os.path.join(bank_dir, "user_money.json")
+basekontostand = 5000
+
 
 os.makedirs(bank_dir, exist_ok=True)
 
 if os.path.exists(file_path):
     try:
-        with open(file_path, "r") as file:
-            users_dict = json.load(file)
+        with open(file_path, "r", encoding="utf-8") as file:
+            loaded = json.load(file)
+            money_save = loaded if isinstance(loaded, dict) else {"user": 100}
     except json.decoder.JSONDecodeError:
-        users_dict = {"user": "password"}
+        money_save = {"user": 100}
 else:
-    users_dict = {"user": "password"}
+    money_save = {"user": 100}
 
-with open(file_path, "w") as file:
-    json.dump(bank_dir, file, indent=4)
+def save_data():
+    with open(file_path, "w") as file:
+        json.dump(money_save, file, indent=4)
+
+def login():
+    global kontostand
+    global name
+    while True:
+        print("\n+-----------+-----------+-----------+")
+        antwort = input("Haben Sie einen Account (y/n):\n").strip().lower()
+        if antwort == "y":
+            name = input("Name:\n").strip()
+            if name in money_save:
+                kontostand = money_save[name]
+                return int(kontostand)
+            else:
+                print("Username not in Database")
+                print("+-----------+-----------+-----------+\n")
+
+        elif antwort == "n":
+            new_user = input("Bitte gib deinen Namen ein:\n").strip()
+            if not new_user:
+                print("Name darf nicht leer sein!")
+                continue
+            name = new_user
+            money_save[name] = basekontostand
+            save_data()
+            print("+-----------+-----------+-----------+\n")
+            return int(basekontostand)
+
+        else:
+            print("Bitte geben Sie eine gültige Eingabe ein!")
+            print("+-----------+-----------+-----------+\n")
 
