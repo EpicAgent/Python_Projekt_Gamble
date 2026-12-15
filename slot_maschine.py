@@ -3,6 +3,9 @@ import Bank
 import random
 
 
+#Farben variabeln
+G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
+
 kontostand = Bank.kontostand
 walzen = []
 #erstellen von einzelnen Walzen Elementen
@@ -105,6 +108,7 @@ def gewinn_rückgabe(multiplikator):
 
 #Spielverlauf
 def spiel_slot_maschine():
+    print(M)
     while Einsatz_Überprüfung():
         gewinn_rückgabe(gewinn_multiplikator(ausgabe_slot(slot_maschine_durchlauf())))
 

@@ -4,9 +4,12 @@ Bank.login()
 import roullet
 import slot_maschine
 
+#Farben variabeln
+G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
 
 #Funktionen
 def anfangs_begrüssung():
+    print(B)
     print("+-----------+-----------+-----------+")
     print("Herzlich willkommen im Casino!")
     print(f"Ihr Kontostand beträgt: {Bank.kontostand} CHF")
@@ -14,6 +17,7 @@ def anfangs_begrüssung():
     print("+-----------+-----------+-----------+\n")
 def erneut_spielen_frage():
     while True:
+        print(B)
         print("+-----------+-----------+-----------+")
         antwort = input("Möchten sie ein anderes Spiel spielen? (y/n)\n").lower().strip()
         if antwort in ["y", "n"]:

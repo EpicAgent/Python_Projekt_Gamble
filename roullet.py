@@ -9,6 +9,9 @@ end = 0
 
 
 
+#Farben variabeln
+G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
+
 
 def roulette_color():
     global color
@@ -91,6 +94,7 @@ def bet_amount():
 
 
 def bet():
+    print(R)
     bet_amount()
     bet_y = 0
     on_what = 0

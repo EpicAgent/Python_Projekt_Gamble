@@ -1,11 +1,14 @@
 import json
 import os
 
+
+#Farben variabeln
+G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
 bank_dir = "user_money_folder"
 file_path = os.path.join(bank_dir, "user_money.json")
 basekontostand = 5000
 
-
+print(B)
 os.makedirs(bank_dir, exist_ok=True)
 
 if os.path.exists(file_path):
