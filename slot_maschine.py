@@ -3,6 +3,7 @@ import Bank
 import random
 
 
+
 #Farben variabeln
 G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
 
@@ -21,11 +22,11 @@ def Einsatz_Überprüfung():
     global einsatz
     while True:
         print(W +"+-----------+-----------+-----------+\n")
-        weiterspielen = input(W +"Möchten sie Spielen? (y/n)"+ B).lower().strip()
+        weiterspielen = input(W +"Möchten sie Spielen? (y/n)\n"+ B).lower().strip()
         if weiterspielen == "y":
             if int(kontostand) > 0:
                 while True:
-                    einsatz = input(W +"Geben sie ihren gewünschten Einsatz ein:"+ B)
+                    einsatz = input(W +"Wie viel willst du wetten?\n" + G +"Vermögen:" + str(kontostand) + "\n"+ B)
                     try:
                         einsatz=int(einsatz)
                     except:
