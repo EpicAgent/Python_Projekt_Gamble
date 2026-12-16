@@ -15,28 +15,12 @@ def anfangs_begrüssung():
     print(f"{G}Ihr Kontostand beträgt: {Bank.kontostand} CHF")
     print(W +"+-----------+-----------+-----------+\n")
     korrekte_spielauswahl_überprüfung()
+
     
-def erneut_spielen_frage():
-    while True:
-        print("+-----------+-----------+-----------+")
-        antwort = input(W +"Möchten sie ein anderes Spiel spielen? (y/n)\n" + B).lower().strip()
-        if antwort in ["y", "n"]:
-            if antwort == "y":
-                return True
-            else:
-                print(W + "Schönen Tag noch!")
-                print("+-----------+-----------+-----------+\n")
-                return False
-        else:
-            print(R + "Bitte geben sie eine gültige Eingabe ein!")
-            print("+-----------+-----------+-----------+\n")
-            continue
-
-
 def korrekte_spielauswahl_überprüfung():
     while True:
         print("\n+-----------+-----------+-----------+")
-        print(W +"Menu:\n")
+        print(W +"Menu:")
         Spielauswahl = input(
             G + "Vermögen: " + str(Bank.kontostand) +
             W +'\nDrücken sie die Taste: "1" für Roulette.\n'
@@ -47,7 +31,7 @@ def korrekte_spielauswahl_überprüfung():
 
         if Spielauswahl == "1":
             print(W +"+-----------+-----------+-----------+\n")
-            roullet.bet()
+            roullet.start()
         elif Spielauswahl == "2":
             print(W +"+-----------+-----------+-----------+\n")
             slot_maschine.spiel_slot_maschine()
@@ -63,8 +47,7 @@ def korrekte_spielauswahl_überprüfung():
             print(W +"+-----------+-----------+-----------+\n")
             continue
 
-        if not erneut_spielen_frage():
-            break
+
 
 #Code Ausführung
 anfangs_begrüssung()

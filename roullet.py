@@ -2,15 +2,11 @@ import random
 import Bank
 kontostand = Bank.kontostand
 
-
-
-
 #Farben variabeln
 G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
 
 
 def roulette_color():
-    global color
     color_num = random.randint(1, 37)
     if color_num < 18:
         color = "rot"
@@ -20,14 +16,12 @@ def roulette_color():
 
 
 def roulette_nummer():
-    global number
     number = random.randint(0, 37)
     return number
 
 
-def roulette_gerede():
-    global gerade
-    if number % 2 == 0:
+def roulette_gerade():
+    if roulette_nummer() % 2 == 0:
         gerade = "1"
     else:
         gerade = "2"
@@ -35,7 +29,6 @@ def roulette_gerede():
 
 
 def bet_color():
-    global color_bet
     print(W +"\n+-----------+-----------+-----------+")
     color_bet = input(W +"Setzt du auf Schwarz oder Rot? \n"+ B).lower()
     while True:
@@ -47,7 +40,6 @@ def bet_color():
 
 
 def bet_number():
-    global number_bet
     print(W +"\n+-----------+-----------+-----------+")
     number_bet = input("Gib eine nummer zwischen 0 und 36 ein:\n"+ B)
     while True:
@@ -68,7 +60,6 @@ def bet_gerade():
         if gerade_bet == "1" or gerade_bet == "2":
             print(W +"+-----------+-----------+-----------+\n")
             return gerade_bet
-            break
         else:
             print(W +"Gib 1 oder 2 ein")
 
@@ -81,49 +72,46 @@ def bet_amount():
             bet_anz = int(bet_anz)
             if bet_anz > kontostand:
                 print(R +"Zu wenig Geld um dass zu setzen\n")
+                bet()
             else:
                 print(W +"+-----------+-----------+-----------+\n")
                 return bet_anz
-                break
+                
         except:
             print(R +"Bitte gib eine Ganze Zahl ein:\n")
 
 
 def bet():
+    global kontostand
     print(R)
     bet_amount()
     bet_y = 0
     win = 0
     on_what = 0
     gewinn = 0
+
     print(W +"\n+-----------+-----------+-----------+")
     on_what = input(W +"Auf Farbe wetten: 1 \nAuf zahl setzen: 2\nWetten ob die zahl Gerade ist: 3\n"+ B)
     print(W +"+-----------+-----------+-----------+\n")
     if on_what == "1":
-        roulette_color()
-        bet_color()
         bet_y = 1
-        if color == color_bet:
+        if bet_color() == roulette_color():
             gewinn = bet_anz 
             win = 0
         else:
             gewinn = bet_anz - (bet_anz  * 2)
             win = 1
     elif on_what == "2":
-            roulette_nummer()
-            bet_number()
             bet_y = 1
-            if number == number_bet:
+            if roulette_nummer() ==   bet_number():
                gewinn = (bet_anz * 36) - bet_anz
                win = 0
             else:
                     gewinn = bet_anz - (bet_anz  * 2)
                     win = 1
     elif on_what == "3":
-        roulette_gerede()
-        bet_gerade()
         bet_y = 1
-        if bet_gerade == gerade:
+        if bet_gerade() == roulette_gerade():
              gewinn = bet_anz
              win = 0
         else:
@@ -133,7 +121,6 @@ def bet():
         print(R +"Setze auf etwas")           
         bet()
     else:
-        global kontostand
         kontostand = gewinn + kontostand
         print(W +"\n+-----------+-----------+-----------+")
         if win == 0:
@@ -157,7 +144,10 @@ def bet():
             else:
                 again = input(R +"Ungültige eingabe gib 1 oder 2 ein: \n"+ B)
 
-
+def start():
+    global kontostand
+    kontostand = Bank.kontostand
+    bet()
 
 
 

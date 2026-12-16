@@ -24,8 +24,10 @@ else:
 
 
 def save_data():
+    global kontostand
     with open(file_path, "w") as file:
         json.dump(money_save, file, indent=4)
+    kontostand = money_save[name]
    
 def login():
     global kontostand
@@ -37,7 +39,7 @@ def login():
            name = input(W +"Name:\n"+ B).strip()
            if name in money_save:
                 kontostand = money_save[name]
-                return int(kontostand)
+                break
                 
            else:
                  print(R +"Username not in Database")
@@ -53,7 +55,7 @@ def login():
             money_save[name] = kontostand
             save_data()
             print(W +"+-----------+-----------+-----------+\n")
-            return int(basekontostand)
+            break
 
         elif antwort == "3":
             name = input(W +"Name:\n"+ B).strip()
