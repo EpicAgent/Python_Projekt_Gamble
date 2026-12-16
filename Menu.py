@@ -9,26 +9,25 @@ G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m
 
 #Funktionen
 def anfangs_begrüssung():
-    print(B)
-    print("+-----------+-----------+-----------+")
+    print(W + "+-----------+-----------+-----------+")
     print("Herzlich willkommen im Casino!")
-    print(f"Ihr Kontostand beträgt: {Bank.kontostand} CHF")
+    print(f"{G}Ihr Kontostand beträgt: {Bank.kontostand} CHF")
+    print(W +"+-----------+-----------+-----------+\n")
     korrekte_spielauswahl_überprüfung()
-    print("+-----------+-----------+-----------+\n")
+    
 def erneut_spielen_frage():
     while True:
-        print(B)
         print("+-----------+-----------+-----------+")
-        antwort = input("Möchten sie ein anderes Spiel spielen? (y/n)\n").lower().strip()
+        antwort = input(W +"Möchten sie ein anderes Spiel spielen? (y/n)\n" + B).lower().strip()
         if antwort in ["y", "n"]:
             if antwort == "y":
                 return True
             else:
-                print("Schönen Tag noch!")
+                print(W + "Schönen Tag noch!")
                 print("+-----------+-----------+-----------+\n")
                 return False
         else:
-            print("Bitte geben sie eine gültige Eingabe ein!")
+            print(R + "Bitte geben sie eine gültige Eingabe ein!")
             print("+-----------+-----------+-----------+\n")
             continue
 
@@ -36,26 +35,26 @@ def erneut_spielen_frage():
 def korrekte_spielauswahl_überprüfung():
     while True:
         print("\n+-----------+-----------+-----------+")
-        print("Bitte wählen sie aus, was sie als nächstes Spielen möchten:")
+        print(W +"Bitte wählen sie aus, was sie als nächstes Spielen möchten:")
         Spielauswahl = input(
             'Drücken sie die Taste: "1" für Roulette.\n'
             'Drücken sie die Taste: "2" für die Slot-Maschine.\n'
-            'Drücken sie "x" um das Spiel zu verlassen: \n'
+            'Drücken sie "x" um das Spiel zu verlassen: \n'+ B
         ).lower().strip()
 
         if Spielauswahl == "1":
-            print("+-----------+-----------+-----------+\n")
+            print(W +"+-----------+-----------+-----------+\n")
             roullet.bet()
         elif Spielauswahl == "2":
-            print("+-----------+-----------+-----------+\n")
+            print(W +"+-----------+-----------+-----------+\n")
             slot_maschine.spiel_slot_maschine()
         elif Spielauswahl == "x":
             print("Schönen Tag noch!")
-            print("+-----------+-----------+-----------+\n")
+            print(W +"+-----------+-----------+-----------+\n")
             break
         else:
-            print("\nDie Eingabe war ungültig, bitte drücken sie eine gültige Taste!")
-            print("+-----------+-----------+-----------+\n")
+            print(R +"\nDie Eingabe war ungültig, bitte drücken sie eine gültige Taste!")
+            print(W +"+-----------+-----------+-----------+\n")
             continue
 
         if not erneut_spielen_frage():

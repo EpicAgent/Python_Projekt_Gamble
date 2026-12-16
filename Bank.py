@@ -29,29 +29,38 @@ def login():
     global kontostand
     global name
     while True:
-        print("\n+-----------+-----------+-----------+")
-        antwort = input("Haben Sie einen Account (y/n):\n").strip().lower()
-        if antwort == "y":
-            name = input("Name:\n").strip()
-            if name in money_save:
+        print(W +"\n+-----------+-----------+-----------+")
+        antwort = input("Login: 1\nNeuer Account: 2\nAccount Löschen: 3\n" + B).strip().lower()
+        if antwort == "1":
+           name = input("Name:\n").strip()
+           if name in money_save:
                 kontostand = money_save[name]
                 return int(kontostand)
-            else:
-                print("Username not in Database")
-                print("+-----------+-----------+-----------+\n")
-
-        elif antwort == "n":
-            new_user = input("Bitte gib deinen Namen ein:\n").strip()
+                break
+           else:
+                 print(R +"Username not in Database")
+                 print(W +"+-----------+-----------+-----------+\n")
+        elif antwort == "2":
+            new_user = input(W +"Bitte gib deinen Namen ein:\n"+ B).strip()
             if not new_user:
-                print("Name darf nicht leer sein!")
+                print(R +"Name darf nicht leer sein!")
                 continue
             name = new_user
-            money_save[name] = basekontostand
+            kontostand = basekontostand
+            money_save[name] = kontostand
             save_data()
-            print("+-----------+-----------+-----------+\n")
+            print(W +"+-----------+-----------+-----------+\n")
             return int(basekontostand)
 
+        elif antwort == "3":
+            name = input("Name:\n").strip()
+            if name in money_save:
+                save_data()
+                del(money_save[name])
+            else:
+                 print(R +"Username not in Database")
+                 print(W +"+-----------+-----------+-----------+\n")
         else:
-            print("Bitte geben Sie eine gültige Eingabe ein!")
-            print("+-----------+-----------+-----------+\n")
+            print(R +"Bitte geben Sie eine gültige Eingabe ein!")
+            print(W +"+-----------+-----------+-----------+\n")
 
