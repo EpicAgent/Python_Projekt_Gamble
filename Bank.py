@@ -2,6 +2,7 @@ import json
 import os
 
 
+
 #Farben variabeln
 G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
 bank_dir = "user_money_folder"
@@ -21,25 +22,27 @@ if os.path.exists(file_path):
 else:
     money_save = {"user": 100}
 
+
 def save_data():
     with open(file_path, "w") as file:
         json.dump(money_save, file, indent=4)
-
+   
 def login():
     global kontostand
     global name
     while True:
         print(W +"\n+-----------+-----------+-----------+")
-        antwort = input("Login: 1\nNeuer Account: 2\nAccount Löschen: 3\n" + B).strip().lower()
+        antwort = input(W +"Login: 1\nNeuer Account: 2\nAccount Löschen: 3\n" + B).strip().lower()
         if antwort == "1":
-           name = input("Name:\n").strip()
+           name = input(W +"Name:\n"+ B).strip()
            if name in money_save:
                 kontostand = money_save[name]
                 return int(kontostand)
-                break
+                
            else:
                  print(R +"Username not in Database")
                  print(W +"+-----------+-----------+-----------+\n")
+
         elif antwort == "2":
             new_user = input(W +"Bitte gib deinen Namen ein:\n"+ B).strip()
             if not new_user:
@@ -53,7 +56,7 @@ def login():
             return int(basekontostand)
 
         elif antwort == "3":
-            name = input("Name:\n").strip()
+            name = input(W +"Name:\n"+ B).strip()
             if name in money_save:
                 save_data()
                 del(money_save[name])

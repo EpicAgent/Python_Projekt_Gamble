@@ -20,37 +20,37 @@ def Einsatz_Überprüfung():
     global kontostand
     global einsatz
     while True:
-        print("\n+-----------+-----------+-----------+")
-        weiterspielen = input("Möchten sie Spielen? (y/n)").lower().strip()
+        print(W +"+-----------+-----------+-----------+\n")
+        weiterspielen = input(W +"Möchten sie Spielen? (y/n)"+ B).lower().strip()
         if weiterspielen == "y":
             if int(kontostand) > 0:
                 while True:
-                    einsatz = input("Geben sie ihren gewünschten Einsatz ein:")
+                    einsatz = input(W +"Geben sie ihren gewünschten Einsatz ein:"+ B)
                     try:
                         einsatz=int(einsatz)
                     except:
-                        print("Ihr Einsatz ist ungültig!")
+                        print(R +"Ihr Einsatz ist ungültig!")
                         continue
                     if einsatz > 0:
                         if einsatz <= kontostand:
                             kontostand-=einsatz
                             return True
                         else:
-                            print("Ihr Kontostand ist nicht ausreichend!")
+                            print(R +"Ihr Kontostand ist nicht ausreichend!")
                             continue
                     else:
-                        print("Ihr Einsatz darf nicht negativ sein!")
+                        print(R +"Ihr Einsatz darf nicht negativ sein!")
             else:
-                print("Sie haben kein Geld mehr zur verfügung!")
-                print("+-----------+-----------+-----------+\n")
+                print(R +"Sie haben kein Geld mehr zur verfügung!")
+                print(W +"+-----------+-----------+-----------+\n")
                 return False
                 
         elif weiterspielen == "n":
-            print("Auf wiedersehen!")
+            print(W +"Auf wiedersehen!")
             print("+-----------+-----------+-----------+\n")
             return False
         else:
-            print("Die Eingabe war ungültig!")
+            print(R +"Die Eingabe war ungültig!")
             continue
 
 def slot_maschine_durchlauf(anzahl_walzen=3):
@@ -62,9 +62,9 @@ def slot_maschine_durchlauf(anzahl_walzen=3):
 def ausgabe_slot(ergebnis):
     gezogene_symbole = ergebnis
     s1, s2, s3 = gezogene_symbole
-    print("\n+-----------+-----------+-----------+")
-    print(f"| {s1:^9} | {s2:^9} | {s3:^9} |")
-    print("+-----------+-----------+-----------+")
+    print(W +"\n+-----------+-----------+-----------+")
+    print(f"{G} | {s1:^9} | {s2:^9} | {s3:^9} |")
+    print(W +"+-----------+-----------+-----------+")
     return gezogene_symbole
 
 def gewinn_multiplikator(ergebnis):
@@ -94,15 +94,15 @@ def gewinn_rückgabe(multiplikator):
     gewinn = einsatz*multiplikator
     kontostand+=gewinn
     if gewinn > 0:
-        print("\n+-----------+-----------+-----------+")
-        print("Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
-        print("+-----------+-----------+-----------+\n")
+        print(W +"\n+-----------+-----------+-----------+")
+        print(G +"Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+        print(W +"+-----------+-----------+-----------+\n")
         Bank.money_save[Bank.name] = kontostand
         Bank.save_data()
     else:
-        print("\n+-----------+-----------+-----------+")
-        print("Sie haben Verloren: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
-        print("+-----------+-----------+-----------+\n")
+        print(W +"\n+-----------+-----------+-----------+")
+        print(R +"Sie haben Verloren: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+        print(W +"+-----------+-----------+-----------+\n")
         Bank.money_save[Bank.name] = kontostand
         Bank.save_data()
 

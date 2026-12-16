@@ -1,11 +1,7 @@
 import random
 import Bank
 kontostand = Bank.kontostand
-number = 0
-color = ""
-gerade = ""
-color_bet = ""
-end = 0
+
 
 
 
@@ -16,7 +12,7 @@ G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m
 def roulette_color():
     global color
     color_num = random.randint(1, 37)
-    if 1 < color_num < 18:
+    if color_num < 18:
         color = "rot"
     else:
         color = "schwarz"
@@ -39,70 +35,72 @@ def roulette_gerede():
 
 
 def bet_color():
-    print("\n+-----------+-----------+-----------+")
-    color_bet = input("Setzt du auf Schwarz oder Rot? \n").lower()
+    global color_bet
+    print(W +"\n+-----------+-----------+-----------+")
+    color_bet = input(W +"Setzt du auf Schwarz oder Rot? \n"+ B).lower()
     while True:
-        if color_bet == "rot" or color_bet == "schwarz": 
-            print("+-----------+-----------+-----------+\n")
+        if color_bet in ("rot", "schwarz"): 
+            print(W +"+-----------+-----------+-----------+\n")
             return color_bet
-            break
         else:
-            color_bet = input("Rot oder Schwarz:\n").lower()
+            color_bet = input("Rot oder Schwarz:\n"+ B).lower()
 
 
 def bet_number():
     global number_bet
-    print("\n+-----------+-----------+-----------+")
-    number_bet = input("Gib eine nummer zwischen 0 und 36 ein:\n")
+    print(W +"\n+-----------+-----------+-----------+")
+    number_bet = input("Gib eine nummer zwischen 0 und 36 ein:\n"+ B)
     while True:
 
         try:
             number_bet = int(number_bet)
             if number_bet < 37 and number_bet > 0:
-                print("+-----------+-----------+-----------+\n")
+                print(W +"+-----------+-----------+-----------+\n")
                 return number_bet
                 break   
         except:
-            number_bet = input("Gib eine Nummer zwischne 0 und 37 ein:\n")
+            number_bet = input(W +"Gib eine Nummer zwischne 0 und 37 ein:\n"+ B)
 
 def bet_gerade():
-    print("\n+-----------+-----------+-----------+")
-    gerade_bet = input("Gib 1 für Gerade ein\nGib 2 für Ungerade ein\n")
+    print(W +"\n+-----------+-----------+-----------+")
+    gerade_bet = input(W +"Gib 1 für Gerade ein\nGib 2 für Ungerade ein\n"+ B)
     while True:
         if gerade_bet == "1" or gerade_bet == "2":
-            print("+-----------+-----------+-----------+\n")
+            print(W +"+-----------+-----------+-----------+\n")
             return gerade_bet
             break
         else:
-            print("Gib 1 oder 2 ein")
+            print(W +"Gib 1 oder 2 ein")
 
 def bet_amount():
     global bet_anz
     while True:
-        print("\n+-----------+-----------+-----------+")
-        bet_anz = input("Wie viel willst du wetten?\nVermögen:" + str(kontostand) + "\n")
+        print(W +"\n+-----------+-----------+-----------+")
+        bet_anz = input(W +"Wie viel willst du wetten?\n" + G +"Vermögen:" + str(kontostand) + "\n"+ B)
         try :
             bet_anz = int(bet_anz)
             if bet_anz > kontostand:
-                print("Zu wenig Geld um dass zu setzen\n")
+                print(R +"Zu wenig Geld um dass zu setzen\n")
             else:
-                print("+-----------+-----------+-----------+\n")
+                print(W +"+-----------+-----------+-----------+\n")
                 return bet_anz
                 break
         except:
-            print("Bitte gib eine Ganze Zahl ein:\n")
+            print(R +"Bitte gib eine Ganze Zahl ein:\n")
 
 
 def bet():
     print(R)
     bet_amount()
     bet_y = 0
+    win = 0
     on_what = 0
     gewinn = 0
-    print("\n+-----------+-----------+-----------+")
-    on_what = input("Auf Farbe wetten: 1 \nAuf zahl setzen: 2\nWetten ob die zahl Gerade ist: 3\n")
-    print("+-----------+-----------+-----------+\n")
+    print(W +"\n+-----------+-----------+-----------+")
+    on_what = input(W +"Auf Farbe wetten: 1 \nAuf zahl setzen: 2\nWetten ob die zahl Gerade ist: 3\n"+ B)
+    print(W +"+-----------+-----------+-----------+\n")
     if on_what == "1":
+        roulette_color()
         bet_color()
         bet_y = 1
         if color == color_bet:
@@ -112,6 +110,7 @@ def bet():
             gewinn = bet_anz - (bet_anz  * 2)
             win = 1
     elif on_what == "2":
+            roulette_nummer()
             bet_number()
             bet_y = 1
             if number == number_bet:
@@ -121,6 +120,7 @@ def bet():
                     gewinn = bet_anz - (bet_anz  * 2)
                     win = 1
     elif on_what == "3":
+        roulette_gerede()
         bet_gerade()
         bet_y = 1
         if bet_gerade == gerade:
@@ -130,32 +130,32 @@ def bet():
                     gewinn = bet_anz - (bet_anz  * 2)
                     win = 1
     if bet_y == 0:
-        print("Setze auf etwas")           
+        print(R +"Setze auf etwas")           
         bet()
     else:
         global kontostand
         kontostand = gewinn + kontostand
-        print("\n+-----------+-----------+-----------+")
+        print(W +"\n+-----------+-----------+-----------+")
         if win == 0:
-           print("Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+           print(G +"Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
            Bank.money_save[Bank.name] = kontostand
            Bank.save_data()
         else:
-           print("Sie haben Verloren: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+           print(R +"Sie haben Verloren: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
            Bank.money_save[Bank.name] = kontostand
            Bank.save_data()
-        print("+-----------+-----------+-----------+\n")
-        again = input("Willst du nochmal spielen y/n: \n")
+        print(W +"+-----------+-----------+-----------+\n")
+        again = input(W +"Nochmalspielen: 1\n Zurück ins Menu: 2\n"+ B)
         while True:
-            if again == "y":
-                print("+-----------+-----------+-----------+\n")
+            if again == "1":
+                print(W +"+-----------+-----------+-----------+\n")
                 bet()
                 break
-            elif again == "n":
-                print("+-----------+-----------+-----------+\n")
+            elif again == "2":
+                print(W +"+-----------+-----------+-----------+\n")
                 break
             else:
-                again = input("Gib y oder n ein: \n")
+                again = input(R +"Ungültige eingabe gib 1 oder 2 ein: \n"+ B)
 
 
 

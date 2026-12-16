@@ -4,6 +4,7 @@ Bank.login()
 import roullet
 import slot_maschine
 
+
 #Farben variabeln
 G, R, B, GE, M, W, E = "\033[32m", "\033[31m", "\033[34m", "\033[33m", "\033[35m", "\033[37m", "\033[0m"
 
@@ -35,10 +36,12 @@ def erneut_spielen_frage():
 def korrekte_spielauswahl_überprüfung():
     while True:
         print("\n+-----------+-----------+-----------+")
-        print(W +"Bitte wählen sie aus, was sie als nächstes Spielen möchten:")
+        print(W +"Menu:\n")
         Spielauswahl = input(
-            'Drücken sie die Taste: "1" für Roulette.\n'
+            G + "Vermögen: " + str(Bank.kontostand) +
+            W +'\nDrücken sie die Taste: "1" für Roulette.\n'
             'Drücken sie die Taste: "2" für die Slot-Maschine.\n'
+            'Drücken sie die Taste "3" um den benutzer zu ändern\n'
             'Drücken sie "x" um das Spiel zu verlassen: \n'+ B
         ).lower().strip()
 
@@ -48,6 +51,9 @@ def korrekte_spielauswahl_überprüfung():
         elif Spielauswahl == "2":
             print(W +"+-----------+-----------+-----------+\n")
             slot_maschine.spiel_slot_maschine()
+        elif Spielauswahl == "3":
+            print(W +"+-----------+-----------+-----------+\n")
+            Bank.login()
         elif Spielauswahl == "x":
             print("Schönen Tag noch!")
             print(W +"+-----------+-----------+-----------+\n")
