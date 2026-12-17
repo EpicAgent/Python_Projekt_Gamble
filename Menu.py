@@ -26,8 +26,8 @@ def korrekte_spielauswahl_überprüfung():
             G + "Vermögen: " + str(Bank.kontostand) +
             W +'\nDrücken sie die Taste: "1" für Roulette.\n'
             'Drücken sie die Taste: "2" für die Slot-Maschine.\n'
-            'Drücken sie die Taste "3" um zu Würfeln.\n'
-            'Drücken sie die Taste "4" um den benutzer zu ändern\n'
+            'Drücken sie die Taste "3" um zu würfeln.\n'
+            'Drücken sie die Taste "4" um den Benutzer zu ändern\n'
             'Drücken sie "x" um das Spiel zu verlassen: \n'+ B
         ).lower().strip()
 

@@ -50,14 +50,14 @@ def wette():
         (W +"+-----------+-----------+-----------+")
         würfel = input("Von 1 bis 6 was wird gewürfelt?\n"+ B)
         würfel_check = random.randint(1, 6)
-        print(würfel_check)
         if würfel in ("1","2","3","4","5", "6"):
-            if würfel == würfel_check:
+            print(f"Gewürfelt:{würfel_check}")
+            if int(würfel) == würfel_check:
                 gewinn = einsatz*6
                 return True
             else:
-                gewinn = einsatz - (einsatz * 2)
-                return True
+                gewinn =- einsatz
+                return False
         else:
             print(R +"Ihre Eingabe ist ungültig!")
             (W +"+-----------+-----------+-----------+\n")
@@ -66,10 +66,9 @@ def wette():
 
 
 def gewinn_rückgabe():
-    wette()
     global kontostand
-    kontostand+=gewinn
-    if gewinn > 0:
+    if wette():
+        kontostand+=gewinn
         print(W +"\n+-----------+-----------+-----------+")
         print(G +"Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
         print(W +"+-----------+-----------+-----------+\n")
