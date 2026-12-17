@@ -109,6 +109,8 @@ def gewinn_rückgabe(multiplikator):
 
 #Spielverlauf
 def spiel_slot_maschine():
+    global kontostand
+    kontostand = Bank.kontostand
     print(M)
     while Einsatz_Überprüfung():
         gewinn_rückgabe(gewinn_multiplikator(ausgabe_slot(slot_maschine_durchlauf())))

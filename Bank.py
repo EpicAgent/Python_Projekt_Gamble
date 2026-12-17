@@ -42,7 +42,7 @@ def login():
                 break
                 
            else:
-                 print(R +"Username not in Database")
+                 print(R +"User existiert nicht")
                  print(W +"+-----------+-----------+-----------+\n")
 
         elif antwort == "2":
@@ -63,7 +63,7 @@ def login():
                 save_data()
                 del(money_save[name])
             else:
-                 print(R +"Username not in Database")
+                 print(R +"User existiert nicht")
                  print(W +"+-----------+-----------+-----------+\n")
         else:
             print(R +"Bitte geben Sie eine gültige Eingabe ein!")

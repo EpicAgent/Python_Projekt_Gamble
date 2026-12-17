@@ -82,6 +82,8 @@ def gewinn_rückgabe():
         Bank.save_data()
 
 def spiel_dice():
+    global kontostand
+    kontostand = Bank.kontostand
     print(M)
     while Einsatz_Überprüfung():
         gewinn_rückgabe()
