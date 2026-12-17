@@ -56,7 +56,6 @@ def wette():
                 gewinn = einsatz*6
                 return True
             else:
-                gewinn = einsatz - (einsatz * 2)
                 return True
         else:
             print(R +"Ihre Eingabe ist ungültig!")
