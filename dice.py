@@ -47,7 +47,7 @@ def Einsatz_Überprüfung():
 def wette():
     global gewinn
     while True:
-        (W +"+-----------+-----------+-----------+")
+        print(W +"+-----------+-----------+-----------+")
         würfel = input("Von 1 bis 6 was wird gewürfelt?\n"+ B)
         würfel_check = random.randint(1, 6)
         if würfel in ("1","2","3","4","5", "6"):
@@ -56,11 +56,11 @@ def wette():
                 gewinn = einsatz*6
                 return True
             else:
-                gewinn =- einsatz
+                gewinn = -einsatz
                 return False
         else:
             print(R +"Ihre Eingabe ist ungültig!")
-            (W +"+-----------+-----------+-----------+\n")
+            print(W +"+-----------+-----------+-----------+\n")
             continue
 
 
