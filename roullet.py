@@ -51,7 +51,7 @@ def bet_number():
             else:
                 continue  
         except:
-            number_bet = input(W +"Gib eine Nummer zwischen 0 und 36 ein:\n"+ B)
+            continue
 
 def bet_gerade():
     print(W +"\n+-----------+-----------+-----------+")

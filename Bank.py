@@ -58,13 +58,15 @@ def login():
             break
 
         elif antwort == "3":
+            #Mithilfe von KI verbessert, war zu unfähig den Bug zu fixen :(
             name = input(W +"Name:\n"+ B).strip()
             if name in money_save:
-                save_data()
-                del(money_save[name])
+                del money_save[name]
+                with open(file_path, "w", encoding="utf-8") as file:
+                    json.dump(money_save, file, indent=4)
             else:
-                 print(R +"User existiert nicht")
-                 print(W +"+-----------+-----------+-----------+\n")
+                print(R +"User existiert nicht")
+                print(W +"+-----------+-----------+-----------+\n")
         else:
             print(R +"Bitte geben Sie eine gültige Eingabe ein!")
             print(W +"+-----------+-----------+-----------+\n")
