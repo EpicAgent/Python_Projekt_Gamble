@@ -1,4 +1,3 @@
-#Anfangs Nachrichten für Terminal
 import Bank
 Bank.login()
 import roullet
