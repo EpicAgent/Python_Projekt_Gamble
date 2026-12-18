@@ -16,7 +16,7 @@ def roulette_color():
 
 
 def roulette_nummer():
-    number = random.randint(0, 37)
+    number = random.randint(0, 36)
     return number
 
 
@@ -41,27 +41,27 @@ def bet_color():
 
 def bet_number():
     print(W +"\n+-----------+-----------+-----------+")
-    number_bet = input("Gib eine nummer zwischen 0 und 36 ein:\n"+ B)
     while True:
-
+        number_bet = input("Gib eine nummer zwischen 0 und 36 ein:\n"+ B)
         try:
             number_bet = int(number_bet)
-            if number_bet < 37 and number_bet > 0:
+            if number_bet < 37 and number_bet >= 0:
                 print(W +"+-----------+-----------+-----------+\n")
                 return number_bet
-                break   
+            else:
+                continue  
         except:
-            number_bet = input(W +"Gib eine Nummer zwischne 0 und 37 ein:\n"+ B)
+            number_bet = input(W +"Gib eine Nummer zwischen 0 und 36 ein:\n"+ B)
 
 def bet_gerade():
     print(W +"\n+-----------+-----------+-----------+")
-    gerade_bet = input(W +"Gib 1 für Gerade ein\nGib 2 für Ungerade ein\n"+ B)
     while True:
+        gerade_bet = input(W +"Gib 1 für Gerade ein\nGib 2 für Ungerade ein\n"+ B)
         if gerade_bet == "1" or gerade_bet == "2":
             print(W +"+-----------+-----------+-----------+\n")
             return gerade_bet
         else:
-            print(W +"Gib 1 oder 2 ein")
+            continue
 
 def bet_amount():
     global bet_anz
@@ -72,17 +72,22 @@ def bet_amount():
             bet_anz = int(bet_anz)
             if bet_anz > kontostand:
                 print(R +"Zu wenig Geld um dass zu setzen\n")
-                bet()
-            else:
+                continue
+            elif bet_anz >0:
                 print(W +"+-----------+-----------+-----------+\n")
                 return bet_anz
-                
+            else:
+                print(R+"Bitte geben sie eine gültige Zahl ein")
+                continue
         except:
             print(R +"Bitte gib eine Ganze Zahl ein:\n")
 
 
 def bet():
     global kontostand
+    if kontostand < 1:
+        print(R + "Kein Geld mehr zur Verfügung!" + W)
+        return
     print(R)
     bet_amount()
     bet_y = 0
