@@ -96,7 +96,7 @@ def gewinn_rückgabe(multiplikator):
     kontostand+=gewinn
     if gewinn > 0:
         print(W +"\n+-----------+-----------+-----------+")
-        print(G +"Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+        print(G +"Sie haben Gewonnen: " + str(gewinn-einsatz) + "\nGeld insgesamt: " + str(kontostand)) 
         print(W +"+-----------+-----------+-----------+\n")
         Bank.money_save[Bank.name] = kontostand
         Bank.save_data()

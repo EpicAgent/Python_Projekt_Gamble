@@ -51,7 +51,7 @@ def wette():
         würfel = input("Von 1 bis 6 was wird gewürfelt?\n"+ B)
         würfel_check = random.randint(1, 6)
         if würfel in ("1","2","3","4","5", "6"):
-            print(f"Gewürfelt:{würfel_check}")
+            print(f"{G}Gewürfelt:{würfel_check}")
             if int(würfel) == würfel_check:
                 gewinn = einsatz*6
                 return True
@@ -70,7 +70,7 @@ def gewinn_rückgabe():
     if wette():
         kontostand+=gewinn
         print(W +"\n+-----------+-----------+-----------+")
-        print(G +"Sie haben Gewonnen: " + str(gewinn) + "\nGeld insgesamt: " + str(kontostand)) 
+        print(G +"Sie haben Gewonnen: " + str(gewinn-einsatz) + "\nGeld insgesamt: " + str(kontostand)) 
         print(W +"+-----------+-----------+-----------+\n")
         Bank.money_save[Bank.name] = kontostand
         Bank.save_data()
